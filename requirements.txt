@@ -1,0 +1,9 @@
+# Tested versions (Python 3.12). acados' Python interface is installed from the acados source (see README.md).
+numpy==2.5.4
+scipy==1.18.1
+matplotlib==3.11.2
+torch==2.15.0
+casadi>=3.7,<3.8  # acados v0.6.0 warns on CasADi 3.8
+PyYAML==6.0.3
+ipykernel==7.4.0
+nbconvert==7.17.2

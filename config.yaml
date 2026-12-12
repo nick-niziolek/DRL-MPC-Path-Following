@@ -1,0 +1,25 @@
+# Path-following simulation configuration.
+# Angles are in degrees here and converted to radians in run.py.
+
+aircraft:
+  name: ttwistor_corr       # parameter set from SUAS.aircraft (run.AIRFRAMES); ttwistor_corr has the
+                            # control derivatives in per radian, ttwistor is ttwistor.m as is (~57x weak surfaces)
+  clip_surfaces: false      # clip [de, da, dr, dt] to the airframe limits
+
+initial:
+  speed: 20.0               # trim airspeed Va (m/s)
+  altitude: 1805.0          # m above sea level (pd = -altitude)
+  north: 0.0                # m
+  east: 0.0                 # m
+  heading: 0.0              # psi (deg, 0 = north)
+  flight_path_angle: 0.0    # gamma (deg, positive climbing)
+
+wind:                       # constant inertial wind (m/s, NED)
+  north: 0.0
+  east: 0.0
+  down: 0.0
+
+simulation:
+  dt: 0.1                   # control period (s) — surfaces held for one dt
+  integration_dt: 0.01      # RK4 sub-step (s)
+  duration: 60.0            # s
